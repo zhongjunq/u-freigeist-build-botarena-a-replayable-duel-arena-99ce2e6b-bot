@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">BA</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid delivery duels · deterministic · replayable</p>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Screens">
+    <button data-screen="arena" class="active">Arena</button>
+    <button data-screen="replay">Replay</button>
+    <button data-screen="leaderboard">Leaderboard</button>
+    <button data-screen="compare">Version compare</button>
+    <button data-screen="developer">Developer / log JSON</button>
+  </nav>
+</header>
+
+<div class="rules-strip">
+  <span><b>30</b> orders</span><span>size <b>1–5</b> units</span>
+  <span>ceiling <b>8–28</b> pts</span><span><b>24</b> capacity each</span>
+  <span>cost <b>3</b>/unit</span><span>valid bid: <b>cost &lt; bid ≤ ceiling</b></span>
+  <span>lowest valid bid wins</span><span>tie → <b>Seat 1</b></span>
+  <span>same sequence twice, seats swapped</span>
+</div>
+
+<main>
+  <section id="screen-arena" class="screen active"></section>
+  <section id="screen-replay" class="screen"></section>
+  <section id="screen-leaderboard" class="screen"></section>
+  <section id="screen-compare" class="screen"></section>
+  <section id="screen-developer" class="screen"></section>
+</main>
+
+<footer>
+  BotArena runs entirely from these static files — no network, no build step.
+  Same seed + same bots = identical duel log, every time.
+</footer>
+
+<script src="./src/duel-engine.js"></script>
+<script src="./src/bot-interface.js"></script>
+<script src="./src/reference-bots.js"></script>
+<script src="./src/duel-log-export-import.js"></script>
+<script src="./src/arena-and-replay-screens.js"></script>
+<script src="./src/leaderboard-and-compare-screens.js"></script>
+<script src="./src/developer-screen.js"></script>
+<script src="./src/main.js"></script>
+</body>
+</html>
